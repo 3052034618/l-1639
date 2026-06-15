@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-charcoal: #1A1A2E;
+    --color-charcoal-light: #2A2A3E;
+    --color-charcoal-lighter: #3A3A4E;
+    --color-gold: #D4A574;
+    --color-gold-light: #E4B584;
+    --color-gold-dark: #C49564;
+    --color-ivory: #F5F0EB;
+    --color-ivory-dark: #E5E0DB;
+    --color-emerald: #2D6A4F;
+    --color-emerald-light: #3D7A5F;
+    --color-danger: #E74C3C;
+    --color-warning: #F39C12;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-ivory rounded-xl shadow-md border border-ivory-dark/30 p-6;
+  }
+
+  .card-dark {
+    @apply bg-charcoal rounded-xl shadow-lg border border-charcoal-lighter/50 p-6;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-charcoal font-semibold px-5 py-2.5 rounded-lg hover:bg-gold-light transition-all duration-200 active:scale-95;
+  }
+
+  .btn-emerald {
+    @apply bg-emerald text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-emerald-light transition-all duration-200 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply bg-danger text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-red-600 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-gold text-gold font-semibold px-5 py-2.5 rounded-lg hover:bg-gold hover:text-charcoal transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-lg border border-ivory-dark/50 bg-white/80 text-charcoal placeholder-charcoal-lighter/60 focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-created { @apply bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center; }
+  .badge-designing { @apply bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center; }
+  .badge-designed { @apply bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center; }
+  .badge-confirmed { @apply bg-gold/20 text-gold-dark px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center; }
+  .badge-paid { @apply bg-emerald/20 text-emerald px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center; }
+  .badge-producing { @apply bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center; }
+  .badge-inspecting { @apply bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center; }
+  .badge-rework { @apply bg-danger/20 text-danger px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center; }
+  .badge-completed { @apply bg-emerald/20 text-emerald px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center; }
+  .badge-complained { @apply bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center; }
+
+  .tab-active {
+    @apply text-gold border-b-2 border-gold font-semibold;
+  }
+
+  .tab-inactive {
+    @apply text-charcoal-lighter hover:text-charcoal transition-colors;
+  }
+
+  .glass {
+    @apply bg-white/10 backdrop-blur-lg border border-white/20 shadow-xl;
+  }
+
+  .progress-bar {
+    @apply h-2 rounded-full bg-ivory-dark/30 overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full bg-gradient-to-r from-gold to-gold-light transition-all duration-500;
+  }
+}
